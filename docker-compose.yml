@@ -1,0 +1,12 @@
+services:
+  aiops:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]
+    volumes:
+      - ./runbooks:/app/runbooks
+      - ./data:/app/data
+  # Optional: a real OTel Collector. Set OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317 in .env
+  # otel-collector:
+  #   image: otel/opentelemetry-collector:latest
+  #   ports: ["4317:4317"]

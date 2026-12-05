@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+httpx
+pydantic>=2
+python-dotenv
+pyyaml
+scikit-learn
+numpy
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
+pytest

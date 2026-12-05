@@ -1,0 +1,9 @@
+# Observability agent thresholds. Order = detection priority.
+sustain_ticks: 3          # consecutive breaching ticks before an incident opens
+cooldown_ticks: 8         # ticks after resolution before the same service can re-open
+metrics:
+  latency_p99: {warn: 600, crit: 1000, unit: ms}
+  error_rate:  {warn: 2,   crit: 5,    unit: "%"}
+  cpu_pct:     {warn: 75,  crit: 90,   unit: "%"}
+  memory_pct:  {warn: 70,  crit: 85,   unit: "%"}
+  disk_pct:    {warn: 75,  crit: 90,   unit: "%"}

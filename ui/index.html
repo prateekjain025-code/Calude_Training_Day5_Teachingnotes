@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOps · Agent Control</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◈</span> AIOps <span class="muted">Agent Control</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="dash" role="tab">Dashboard</button>
+    <button class="tab" data-tab="agents" role="tab">Agent Live View</button>
+    <button class="tab" data-tab="chat" role="tab">Chatbot</button>
+    <button class="tab" data-tab="review" role="tab">Review &amp; Runbook <span id="review-badge" class="badge" hidden>0</span></button>
+    <button class="tab" data-tab="kpi" role="tab">KPI Evaluation</button>
+  </nav>
+  <div class="status">
+    <span id="mode-pill" class="pill">…</span>
+    <span class="muted" id="tick">tick –</span>
+    <span id="conn" class="led off" title="websocket"></span><span id="conn-t" class="muted">offline</span>
+  </div>
+</header>
+
+<main>
+<!-- ============ DASHBOARD ============ -->
+<section id="tab-dash" class="tabpane active">
+  <div class="toolbar">
+    <span class="muted">Inject scenario:</span>
+    <span id="scenario-btns"></span>
+    <span class="spacer"></span>
+    <label class="muted">Window
+      <select id="window"><option value="60">1 min</option><option value="120" selected>2 min</option><option value="300">5 min</option></select>
+    </label>
+    <button id="reset-btn" class="btn ghost">Reset state</button>
+  </div>
+  <div id="stat-row" class="stat-row"></div>
+  <div class="grid" id="chart-grid"></div>
+  <div class="grid bottom">
+    <div class="panel"><h3>Service health <span class="muted">(latest, all metrics)</span></h3><div id="heatmap"></div></div>
+    <div class="panel"><h3>System health</h3><canvas id="gauge" width="260" height="170"></canvas><div id="gauge-sub" class="muted center"></div></div>
+    <div class="panel wide"><h3>Incidents</h3><div id="incident-table"></div></div>
+    <div class="panel wide"><h3>Agent activity <span class="muted">(latest)</span></h3><div id="mini-feed" class="feed small"></div></div>
+  </div>
+</section>
+
+<!-- ============ AGENT LIVE VIEW ============ -->
+<section id="tab-agents" class="tabpane">
+  <div class="toolbar">
+    <label class="muted">Incident
+      <select id="inc-filter"><option value="">All incidents</option></select>
+    </label>
+    <label class="muted"><input type="checkbox" id="autoscroll" checked> Auto-scroll</label>
+  </div>
+  <div class="lanes" id="lanes"></div>
+  <div class="split">
+    <div class="panel"><h3>Execution feed</h3><div id="feed" class="feed"></div></div>
+    <div class="panel"><h3>Handoff / event payload <span class="muted">(click a row)</span></h3><pre id="payload" class="payload">Select an event.</pre></div>
+  </div>
+</section>
+
+<!-- ============ CHATBOT ============ -->
+<section id="tab-chat" class="tabpane">
+  <div class="panel chatbox">
+    <h3>Runbook &amp; incident assistant <span class="muted">RAG with citations</span></h3>
+    <div id="chat-log" class="chat-log"><div class="msg bot">Ask about runbooks or past incidents, e.g. “How do I fix orders connection pool exhaustion?”</div></div>
+    <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" placeholder="Ask a question…"><button class="btn" type="submit">Send</button></form>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="tab-review" class="tabpane">
+  <div class="split review">
+    <div class="panel"><h3>Human review queue</h3><div id="review-list"></div></div>
+    <div class="panel"><h3>RCA report</h3><div id="review-detail" class="muted">Select an incident.</div></div>
+  </div>
+  <div class="panel"><h3>Runbook <span class="muted">(add known fixes; the SRE agent uses them immediately)</span></h3>
+    <div id="runbook-list"></div>
+    <details class="newrb"><summary class="btn ghost">+ New runbook entry</summary><div id="new-rb"></div></details>
+  </div>
+</section>
+
+<!-- ============ KPI ============ -->
+<section id="tab-kpi" class="tabpane">
+  <div class="toolbar"><span class="muted" id="kpi-meta"></span><span class="spacer"></span>
+    <span class="muted">Status:</span> <span class="st ok">✓ on target</span> <span class="st warn">▲ near</span> <span class="st bad">✕ off target</span> <span class="st na">– no data</span>
+  </div>
+  <div id="kpi-grid" class="kpi-grid"></div>
+</section>
+</main>
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

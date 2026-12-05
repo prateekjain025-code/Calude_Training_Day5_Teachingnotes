@@ -1,0 +1,5 @@
+# Safe, whitelisted debug fixes the SRE agent may apply when the runbook has no match.
+rules:
+  - signature: "No space left on device"
+    action: clear_disk
+    description: Log volume is full; rotate and purge old logs.

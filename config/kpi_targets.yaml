@@ -1,0 +1,32 @@
+# target + direction (min = value should be >= target, max = value should be <= target)
+observability:
+  detect_latency_ms:   {target: 50,   dir: max}
+  handoff_success:     {target: 0.99, dir: min}
+  mttd_s:              {target: 15,   dir: max}
+  handoff_completeness: {target: 0.9, dir: min}
+  precision:           {target: 0.8,  dir: min}
+  recall:              {target: 0.95, dir: min}
+  false_positive_rate: {target: 0.2,  dir: max}
+sre:
+  step_latency_ms:     {target: 4000, dir: max}
+  cost_per_incident:   {target: 0.05, dir: max}
+  mtta_s:              {target: 5,    dir: max}
+  mttr_s:              {target: 60,   dir: max}
+  runbook_hit_rate:    {target: 0.5,  dir: min}
+  auto_resolution_rate: {target: 0.6, dir: min}
+  remediation_success: {target: 0.9,  dir: min}
+  runbook_action_accuracy: {target: 0.95, dir: min}
+  escalation_correctness: {target: 0.9, dir: min}
+rca:
+  step_latency_ms:     {target: 15000, dir: max}
+  cost_per_incident:   {target: 0.10, dir: max}
+  hitl_turnaround_s:   {target: 300,  dir: max}
+  handoff_completeness: {target: 0.9, dir: min}
+  runbook_growth:      {target: 1,    dir: min}
+  top1_accuracy:       {target: 0.7,  dir: min}
+  top3_accuracy:       {target: 0.9,  dir: min}
+  judge_score:         {target: 4.0,  dir: min}
+  hallucination_rate:  {target: 0.05, dir: max}
+chatbot:
+  groundedness:        {target: 0.8,  dir: min}
+  citation_rate:       {target: 0.9,  dir: min}
